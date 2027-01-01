@@ -1,4 +1,6 @@
-# Sukundra Pujara — Portfolio
+<p align="center">
+  <img src="./docs/assets/github-readme-header.svg" alt="Sukundra Pujara portfolio navigation" />
+</p>
 
 **Current live portfolio (Netlify):** [sukundra.com.np](https://sukundra.com.np/)
 
