@@ -41,6 +41,8 @@
     <link rel="stylesheet" href="css/components/projects-premium.css" />
     <link rel="stylesheet" href="css/components/homepage-premium.css" />
     <link rel="stylesheet" href="css/themes/warm-professional.css" />
+    <link rel="stylesheet" href="css/components/hero-three-scene.css" />
+    <link rel="stylesheet" href="css/components/engine-intro.css" />
     <script src="js/data/python-qa-data.js" defer></script>
     <script src="js/data/python-guide-data.js" defer></script>
     <script src="js/data/python-oop-guide-data.js" defer></script>
@@ -56,8 +58,89 @@
     <script src="js/app/education-premium.js" defer></script>
     <script src="js/app/thank-you-audio.js" defer></script>
     <script src="js/app/projects-premium.js" defer></script>
+    <script src="js/app/hero-three-scene.js" defer></script>
+    <script src="js/app/engine-intro.js" defer></script>
   </head>
   <body class="portfolio-home">
+    <section
+      class="engine-intro-overlay"
+      data-engine-intro
+      data-scene-module="js/app/helicopter-intro-scene.mjs"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="engine-intro-title"
+      aria-describedby="engine-intro-description"
+      hidden
+    >
+      <div class="engine-intro-orbit engine-intro-orbit-one" aria-hidden="true"></div>
+      <div class="engine-intro-orbit engine-intro-orbit-two" aria-hidden="true"></div>
+      <div class="engine-intro-particles" aria-hidden="true">
+        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
+      </div>
+      <canvas class="engine-intro-scene" data-engine-canvas aria-hidden="true"></canvas>
+      <div class="engine-intro-frame-lines" aria-hidden="true"></div>
+      <div class="engine-intro-controls">
+        <button
+          class="engine-intro-sound"
+          type="button"
+          data-engine-sound
+          aria-pressed="true"
+          aria-label="Sound on at high volume. Mute intro sound."
+        >
+          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
+            <path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12" />
+          </svg>
+          <span data-engine-sound-label>Sound MAX</span>
+        </button>
+        <button class="engine-intro-skip" type="button" data-engine-skip>
+          Skip intro <span aria-hidden="true">→</span>
+        </button>
+      </div>
+      <div class="engine-intro-center">
+        <div class="engine-ignition-wrap">
+          <span class="engine-ignition-halo" aria-hidden="true"></span>
+          <button
+            class="engine-ignition-button"
+            type="button"
+            data-engine-start
+            aria-describedby="engine-intro-description"
+          >
+            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M24 7v17" />
+              <path d="M14.4 13.2a17 17 0 1 0 19.2 0" />
+            </svg>
+            <span>Start rotors</span>
+          </button>
+        </div>
+        <p
+          class="engine-intro-status"
+          id="engine-intro-description"
+          data-engine-status
+          aria-live="polite"
+        >
+          Tap Start rotors to begin the helicopter sequence
+        </p>
+        <h1
+          class="engine-intro-title"
+          id="engine-intro-title"
+          data-engine-title
+          aria-label="WELCOME TO MY PORTFOLIO"
+        >
+          <span data-engine-title-line>WELCOME TO</span>
+          <strong data-engine-title-line>MY PORTFOLIO</strong>
+        </h1>
+        <p class="engine-intro-subtitle" data-engine-subtitle>
+          <span class="engine-intro-name">SUKUNDRA PUJARA</span>
+          <span class="engine-intro-stack"
+            >Full Stack Developer <i>|</i> Creative Technologist</span
+          >
+        </p>
+      </div>
+      <audio data-engine-audio preload="none" playsinline>
+        <source src="assets/audio/helicopter-chinook-overhead.ogg" type="audio/ogg" />
+      </audio>
+    </section>
     <header class="site-header">
       <a class="brand" href="index.html" aria-label="Sukundra Pujara home">
         <span class="brand-name">Sukundra Pujara</span>
@@ -146,7 +229,12 @@
           </p>
         </div>
         <div class="hero-aside">
-          <div class="hero-portrait-stage" role="group" aria-label="Portrait of Sukundra Pujara">
+          <div
+            class="hero-portrait-stage"
+            data-hero-scene
+            role="group"
+            aria-label="Portrait of Sukundra Pujara"
+          >
             <span class="hero-portrait-orbit hero-portrait-orbit-one" aria-hidden="true"></span>
             <span class="hero-portrait-orbit hero-portrait-orbit-two" aria-hidden="true"></span>
             <span class="hero-portrait-orbit hero-portrait-orbit-three" aria-hidden="true"></span>
@@ -221,7 +309,7 @@
               />
               MySQL
             </span>
-            <figure class="hero-portrait-card">
+            <figure class="hero-portrait-card" data-hero-tilt>
               <img
                 src="assets/images/profile-picture-crop.jpg"
                 alt="Portrait of Sukundra Pujara"
