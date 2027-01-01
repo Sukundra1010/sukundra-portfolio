@@ -18,6 +18,12 @@
     <meta property="og:url" content="https://sukundra.com.np/" />
     <link rel="canonical" href="https://sukundra.com.np/" />
     <title>Developer: Sukundra Pujara | Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&amp;family=Inter:wght@400;500;600;700&amp;family=Oswald:wght@500;600&amp;display=swap"
+      rel="stylesheet"
+    />
     <script src="js/utils/paths.js"></script>
     <!-- Shared and page-specific stylesheets. -->
     <link rel="stylesheet" href="css/base/style.css" />
@@ -33,9 +39,8 @@
     <link rel="stylesheet" href="css/components/education-premium.css" />
     <link rel="stylesheet" href="css/components/thank-you-audio.css" />
     <link rel="stylesheet" href="css/components/projects-premium.css" />
-    <link rel="stylesheet" href="css/components/hero-three-scene.css" />
     <link rel="stylesheet" href="css/components/homepage-premium.css" />
-    <link rel="stylesheet" href="css/components/engine-intro.css" />
+    <link rel="stylesheet" href="css/themes/warm-professional.css" />
     <script src="js/data/python-qa-data.js" defer></script>
     <script src="js/data/python-guide-data.js" defer></script>
     <script src="js/data/python-oop-guide-data.js" defer></script>
@@ -51,95 +56,17 @@
     <script src="js/app/education-premium.js" defer></script>
     <script src="js/app/thank-you-audio.js" defer></script>
     <script src="js/app/projects-premium.js" defer></script>
-    <script src="js/app/hero-three-scene.js" defer></script>
-    <script src="js/app/engine-intro.js" defer></script>
   </head>
   <body class="portfolio-home">
-    <section
-      class="engine-intro-overlay"
-      data-engine-intro
-      data-scene-module="js/app/helicopter-intro-scene.mjs"
-      role="dialog"
-      aria-modal="true"
-      aria-labelledby="engine-intro-title"
-      aria-describedby="engine-intro-description"
-      hidden
-    >
-      <div class="engine-intro-orbit engine-intro-orbit-one" aria-hidden="true"></div>
-      <div class="engine-intro-orbit engine-intro-orbit-two" aria-hidden="true"></div>
-      <div class="engine-intro-particles" aria-hidden="true">
-        <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-      </div>
-      <canvas class="engine-intro-scene" data-engine-canvas aria-hidden="true"></canvas>
-      <div class="engine-intro-frame-lines" aria-hidden="true"></div>
-      <div class="engine-intro-controls">
-        <button
-          class="engine-intro-sound"
-          type="button"
-          data-engine-sound
-          aria-pressed="true"
-          aria-label="Sound on at high volume. Mute intro sound."
-        >
-          <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
-            <path d="M16 9a5 5 0 0 1 0 6m2-9a9 9 0 0 1 0 12" />
-          </svg>
-          <span data-engine-sound-label>Sound MAX</span>
-        </button>
-        <button class="engine-intro-skip" type="button" data-engine-skip>
-          Skip intro <span aria-hidden="true">→</span>
-        </button>
-      </div>
-      <div class="engine-intro-center">
-        <div class="engine-ignition-wrap">
-          <span class="engine-ignition-halo" aria-hidden="true"></span>
-          <button
-            class="engine-ignition-button"
-            type="button"
-            data-engine-start
-            aria-describedby="engine-intro-description"
-          >
-            <svg viewBox="0 0 48 48" fill="none" aria-hidden="true">
-              <path d="M24 7v17" />
-              <path d="M14.4 13.2a17 17 0 1 0 19.2 0" />
-            </svg>
-            <span>Start rotors</span>
-          </button>
-        </div>
-        <p
-          class="engine-intro-status"
-          id="engine-intro-description"
-          data-engine-status
-          aria-live="polite"
-        >
-          Tap Start rotors to begin the helicopter sequence
-        </p>
-        <h1
-          class="engine-intro-title"
-          id="engine-intro-title"
-          data-engine-title
-          aria-label="WELCOME TO MY PORTFOLIO"
-        >
-          <span data-engine-title-line>WELCOME TO</span>
-          <strong data-engine-title-line>MY PORTFOLIO</strong>
-        </h1>
-        <p class="engine-intro-subtitle" data-engine-subtitle>
-          <span class="engine-intro-name">SUKUNDRA PUJARA</span>
-          <span class="engine-intro-stack"
-            >Full Stack Developer <i>|</i> Creative Technologist</span
-          >
-        </p>
-      </div>
-      <!-- Real Chinook helicopter recording by JoBrodie; Wikimedia Commons, CC0 1.0. -->
-      <audio data-engine-audio preload="none" playsinline>
-        <source src="assets/audio/helicopter-chinook-overhead.ogg" type="audio/ogg" />
-      </audio>
-    </section>
     <header class="site-header">
-      <a class="brand" href="index.html">Sukundra Pujara</a>
-      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <a class="brand" href="index.html" aria-label="Sukundra Pujara home">
+        <span class="brand-name">Sukundra Pujara</span>
+      </a>
+      <button class="menu-toggle" type="button" aria-label="Open navigation" aria-expanded="false">
+        ☰
+      </button>
       <nav class="navigation" aria-label="Main navigation">
-        <a href="#home">
+        <a href="#home" aria-current="page">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <path d="m3.5 10 8.5-7 8.5 7v10.5h-6v-6h-5v6h-6V10Z" />
           </svg>
@@ -159,14 +86,14 @@
           </svg>
           <span>Projects</span>
         </a>
-        <a href="pages/notes.html">
+        <a href="#notes">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="M3.5 5.5c3.2-.8 6.1-.2 8.5 1.8v13c-2.4-2-5.3-2.6-8.5-1.8v-13Z" />
-            <path d="M20.5 5.5c-3.2-.8-6.1-.2-8.5 1.8v13c2.4-2 5.3-2.6 8.5-1.8v-13Z" />
+            <path d="M4 4.5c3-.8 5.7-.3 8 1.5v14c-2.3-1.8-5-2.3-8-1.5v-14Z" />
+            <path d="M20 4.5c-3-.8-5.7-.3-8 1.5v14c2.3-1.8 5-2.3 8-1.5v-14Z" />
           </svg>
           <span>Notes</span>
         </a>
-        <a href="pages/contact.html">
+        <a href="#contact">
           <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="3" y="5" width="18" height="14" rx="2" />
             <path d="m4 7 8 6 8-6" />
@@ -174,87 +101,52 @@
           <span>Contact</span>
         </a>
       </nav>
-      <div class="portfolio-header-actions" aria-label="Social links and appearance controls">
-        <a href="mailto:sukundrapujara61@gmail.com" aria-label="Email Sukundra"
-          ><img src="assets/images/gmail-logo.png" alt="" width="18" height="18"
-        /></a>
+      <div class="portfolio-header-actions" aria-label="Resume and appearance controls">
         <a
-          href="https://github.com/Sukundra1010"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Sukundra on GitHub"
-          ><img src="assets/images/github-logo.png" alt="" width="20" height="20"
-        /></a>
-        <a
-          href="https://www.linkedin.com/in/sukundra-pujara-87006b43b/"
-          target="_blank"
-          rel="noopener noreferrer"
-          aria-label="Sukundra on LinkedIn"
-          ><img src="assets/images/linkedin-logo.png" alt="" width="20" height="20"
-        /></a>
+          class="portfolio-resume-button"
+          href="assets/files/Sukundra_Pujara_Resume.pdf"
+          download
+          aria-label="Download Sukundra Pujara resume"
+        >
+          Resume
+        </a>
         <button
           class="button button-outline theme-toggle"
           type="button"
           aria-label="Switch to light mode"
         >
-          ☀
+          ☀ Light
         </button>
       </div>
     </header>
     <main>
       <section class="hero section-wrap" id="home">
         <div class="hero-copy">
-          <span class="eyebrow"><span aria-hidden="true">✦</span> HELLO, I'M</span>
-          <h1 class="home-headline">Sukundra <span>Pujara</span></h1>
-          <p
-            class="hero-role"
-            aria-label="Machine Learning Engineer, Data Scientist, Software Developer, and AI and Automation Consultant"
-          >
-            <span aria-hidden="true"></span
-            ><span data-typewriter aria-hidden="true">Machine Learning Engineer</span>
+          <p class="eyebrow hero-professional-eyebrow">
+            Software developer · Computer science with AI
           </p>
-          <div class="hero-specializations" aria-label="Professional specializations">
-            <span class="hero-specialization">
-              <span class="hero-specialization-mark" aria-hidden="true">&lt;/&gt;</span>
-              Full Stack Developer
-            </span>
-            <span class="hero-specialization">
-              <span class="hero-specialization-mark hero-specialization-mark-ai" aria-hidden="true"
-                >AI</span
-              >
-              AI &amp; ML Engineer
-            </span>
-          </div>
-          <p class="hero-intro">
-            I’m a Computer Science with AI undergraduate from Nepal, building thoughtful web
-            applications and exploring data science, machine learning, and robotics. I enjoy turning
-            ideas into practical, people-focused software. Visit me at
-            <a href="https://sukundra.com.np/">sukundra.com.np</a>.
+          <h1 class="home-headline">
+            <span>Thoughtful software.</span>
+            <strong>Real-world impact.</strong>
+          </h1>
+          <p class="hero-professional-intro">
+            I’m Sukundra Pujara, a Computer Science with Artificial Intelligence student from Nepal.
+            I build useful web experiences and explore practical AI that solves real problems.
           </p>
-          <div class="hero-actions">
-            <div class="hero-cta-group">
-              <a class="button button-primary" href="#projects"
-                >Explore My Work <span aria-hidden="true">↘</span></a
-              >
-              <a class="button button-outline" href="pages/contact.html"
-                >Contact Me <span aria-hidden="true">↗</span></a
-              >
-              <a
-                class="button button-outline hero-resume-link"
-                href="assets/files/Sukundra_Pujara_Resume.pdf"
-                download
-                >Download Resume <span aria-hidden="true">↓</span></a
-              >
-            </div>
+          <div class="hero-professional-actions">
+            <a class="button button-primary" href="#projects">
+              Explore my work <span aria-hidden="true">↗</span>
+            </a>
+            <a class="button button-outline" href="#contact">
+              Let’s connect <span aria-hidden="true">→</span>
+            </a>
           </div>
+          <p class="hero-professional-note">
+            Based in Nepal <span aria-hidden="true">·</span> Open to opportunities
+          </p>
         </div>
         <div class="hero-aside">
-          <div
-            class="hero-portrait-stage"
-            data-hero-scene
-            role="group"
-            aria-label="Interactive portrait with Python, HTML, CSS, JavaScript, Django, and MySQL skill badges"
-          >
+          <div class="hero-portrait-stage" role="group" aria-label="Portrait of Sukundra Pujara">
             <span class="hero-portrait-orbit hero-portrait-orbit-one" aria-hidden="true"></span>
             <span class="hero-portrait-orbit hero-portrait-orbit-two" aria-hidden="true"></span>
             <span class="hero-portrait-orbit hero-portrait-orbit-three" aria-hidden="true"></span>
@@ -329,7 +221,7 @@
               />
               MySQL
             </span>
-            <figure class="hero-portrait-card" data-hero-tilt>
+            <figure class="hero-portrait-card">
               <img
                 src="assets/images/profile-picture-crop.jpg"
                 alt="Portrait of Sukundra Pujara"
@@ -343,183 +235,154 @@
       </section>
       <!-- Personal introduction and career interests. -->
       <section class="content-section section-wrap" id="about" aria-labelledby="about-title">
-        <div class="section-heading about-section-heading" data-about-heading>
-          <h2 id="about-title">About <span>Me</span></h2>
-          <p>
-            An overview of my academic background, technical expertise, and professional aspirations
-            in software development and emerging technologies.
+        <div class="about-reference-container">
+          <p class="eyebrow">About</p>
+          <p class="about-reference-intro">
+            <span class="emoji" aria-hidden="true">🇳🇵</span>
+            <span class="about-reference-blue">Namaste - I'm</span>
+            <span class="about-reference-badge">SUKUNDRA PUJARA</span>
+          </p>
+          <p class="about-reference-desc">
+            A Nepali software developer putting Nepal on the map - one project at a time.
+            <br /><br />
+            I build end-to-end web applications and intelligent systems from planning to deployment.
+            My interests include <strong>AI, machine learning, and practical software</strong> that
+            solves real problems for people. <br /><br />
+            Computer Science with Artificial Intelligence undergraduate. Focused on Python, Django,
+            JavaScript, React, databases, and <strong>continuous learning</strong>.
           </p>
         </div>
-        <div class="about-workspace" data-about-workspace>
-          <div class="about-introduction">
-            <div class="about-card about-workspace-copy">
-              <p class="about-focus-paragraph">
-                <strong>Focus Areas:</strong> Python Development, Web Development with Django, AI
-                and Machine Learning Fundamentals, Data Science, and Robotics.
-              </p>
-              <div class="about-biography" data-about-biography>
-                <p class="about-intro">
-                  <span class="about-timeline-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="m2 9 10-5 10 5-10 5L2 9Z" />
-                      <path d="M6 11v5c3.5 2.3 8.5 2.3 12 0v-5M22 9v6" />
-                    </svg>
-                  </span>
-                  I am <strong>Sukundra Pujara</strong>, a Computer Science undergraduate from
-                  Nepal, currently pursuing a BSc (Hons) in Computer Science with Artificial
-                  Intelligence at Softwarica College of IT &amp; E-Commerce, in collaboration with
-                  Coventry University. My academic and practical focus lies at the intersection of
-                  web development, artificial intelligence, data science, and robotics, with a
-                  commitment to building scalable software that addresses real-world challenges.
-                </p>
-                <p>
-                  <span class="about-timeline-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <rect x="4" y="4" width="16" height="12" rx="2" />
-                      <path d="M2 20h20M8 20l1-4h6l1 4" />
-                      <path d="m10 9 2-2 2 2-2 2-2-2Z" />
-                    </svg>
-                  </span>
-                  I have developed proficiency in Python, Django, JavaScript, React.js, and MySQL,
-                  and I take a full-stack approach to application development. This includes
-                  designing responsive user interfaces, building reliable backend services and APIs,
-                  and structuring databases for performance and maintainability. I am also
-                  broadening my skills in application development, with an emphasis on user-centered
-                  design, efficient data handling, and long-term scalability.
-                </p>
-                <p>
-                  <span class="about-timeline-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="M14 4c3-2 6-1 6-1s1 3-1 6l-7 7-5-5 7-7Z" />
-                      <path d="m7 12-4 1-1 5 5-1m5-5-1 5 5 1 1-5" />
-                      <circle cx="15" cy="7" r="1.5" />
-                    </svg>
-                  </span>
-                  In artificial intelligence, I am building a solid foundation in machine learning
-                  and deep learning, covering supervised and unsupervised learning, data
-                  preprocessing, model training and evaluation, and neural network concepts. Through
-                  data science, I apply analytical and visualization techniques to transform raw
-                  data into meaningful insights. My interest in robotics reflects my wider ambition
-                  to work with intelligent systems that combine software, sensing, and
-                  decision-making in the physical world.
-                </p>
-                <p>
-                  <span class="about-timeline-icon" aria-hidden="true">
-                    <svg viewBox="0 0 24 24" fill="none">
-                      <path d="m8 6-6 6 6 6m8-12 6 6-6 6m-3-15-2 18" />
-                    </svg>
-                  </span>
-                  I learn through hands-on experimentation, practical project work, and the
-                  systematic breakdown of complex problems. I value clean code, logical reasoning,
-                  and continuous improvement. My objective is to contribute to impactful technology
-                  projects while advancing my career as a software developer and intelligent systems
-                  engineer. I welcome opportunities for collaboration, internships, and professional
-                  development.
-                </p>
-              </div>
-              <p class="about-tagline">
-                <strong
-                  >Driven by technology. Focused on innovation. Committed to continuous
-                  growth.</strong
-                >
-              </p>
-            </div>
+      </section>
+      <section
+        class="content-section section-wrap"
+        id="skills"
+        aria-labelledby="skills-reference-title"
+      >
+        <div class="skills-reference">
+          <div class="skills-reference-heading">
+            <p class="eyebrow">What I work with</p>
+            <h2 id="skills-reference-title">Skills</h2>
+            <p>
+              A mix of AI, software engineering, and development tools focused on building
+              practical, production-grade systems.
+            </p>
           </div>
-          <div
-            class="about-workspace-stage"
-            data-about-stage
-            role="group"
-            aria-label="One developer seated at a computer desk in a 3D workspace with floating HTML5, CSS3, JavaScript, Python, GitHub, and React logos"
-          >
-            <div class="about-stage-halo" aria-hidden="true"></div>
-            <div class="about-fallback-developer" aria-hidden="true">
-              <span class="about-fallback-chair"></span>
-              <span class="about-fallback-torso"></span>
-              <span class="about-fallback-head"></span>
-              <span class="about-fallback-arm about-fallback-arm-left"></span>
-              <span class="about-fallback-arm about-fallback-arm-right"></span>
-            </div>
-            <div class="about-laptop-fallback" aria-hidden="true">
-              <div class="about-fallback-screen">
-                <div class="about-fallback-editor-bar">
-                  <span></span><span></span><span></span>
-                  <b>app.js</b>
-                </div>
-                <pre><code><span class="about-code-purple">class</span> DeveloperProfile:
-  name = <span class="about-code-green">"Sukundra Pujara"</span>
-  role = <span class="about-code-green">"Software Developer"</span>
-  skills = [<span class="about-code-blue">"Python"</span>, <span class="about-code-blue">"React"</span>]
-  interests = [<span class="about-code-blue">"AI"</span>, <span class="about-code-blue">"Robotics"</span>]
-  build = <span class="about-code-green">"with purpose"</span><span class="about-fallback-cursor"></span></code></pre>
+          <div class="skills-reference-grid">
+            <article class="skills-reference-card">
+              <div class="skills-reference-icon">
+                <img src="assets/images/skills/python.png" alt="Python" />
               </div>
-              <div class="about-fallback-base">
-                <div class="about-fallback-keys"></div>
-                <div class="about-fallback-trackpad"></div>
+              <h3>Machine Learning &amp; AI</h3>
+              <p>
+                Designing and training models for NLP, classification, and forecasting, with an eye
+                on reliability and explainability.
+              </p>
+              <div class="skills-reference-tags">
+                <span>Python</span><span>scikit-learn</span><span>Pandas</span><span>NumPy</span>
+                <span>Tableau</span><span>AI Fundamentals</span><span>Machine Learning</span>
+                <span>Data Science</span>
               </div>
-            </div>
-            <div class="about-tech-fallback" aria-hidden="true">
-              <span>
-                <svg viewBox="0 0 24 24"><use href="#icon-html" /></svg>
-                <strong>HTML5</strong>
-              </span>
-              <span>
-                <svg viewBox="0 0 24 24"><use href="#icon-css" /></svg>
-                <strong>CSS3</strong>
-              </span>
-              <span>
-                <svg viewBox="0 0 24 24"><use href="#about-icon-javascript" /></svg>
-                <strong>JavaScript</strong>
-              </span>
-              <span>
-                <img src="assets/images/python-logo.png" alt="" />
-                <strong>Python</strong>
-              </span>
-              <span>
-                <img src="assets/images/github-logo.png" alt="" />
-                <strong>GitHub</strong>
-              </span>
-              <span>
-                <svg viewBox="0 0 24 24"><use href="#icon-react" /></svg>
-                <strong>React</strong>
-              </span>
-            </div>
-            <canvas class="about-workspace-canvas" data-about-canvas aria-hidden="true"></canvas>
-            <span class="about-stage-note" aria-hidden="true">
-              <span class="about-live-dot"></span> BUILDING WITH CURIOSITY
-            </span>
-            <div class="about-audio-controls" data-about-audio-controls>
-              <button
-                class="about-sound-toggle"
-                type="button"
-                data-about-sound-toggle
-                aria-pressed="false"
-                aria-label="Turn typing sound on"
-              >
-                <svg viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 10v4h4l5 4V6l-5 4H4Z" />
-                  <path data-sound-wave d="M16 9a5 5 0 0 1 0 6M18.5 6.5a9 9 0 0 1 0 11" />
-                  <path data-sound-mute d="m16 9 5 6m0-6-5 6" />
-                </svg>
-              </button>
-              <label class="about-volume-control">
-                <span>Volume</span>
-                <input
-                  type="range"
-                  min="0"
-                  max="100"
-                  value="12"
-                  data-about-volume
-                  aria-label="Typing sound volume"
-                />
-              </label>
-              <span class="sr-only" data-about-sound-status aria-live="polite">
-                Typing sound is off.
-              </span>
-            </div>
+            </article>
+            <article class="skills-reference-card">
+              <div class="skills-reference-icon">
+                <img src="assets/images/skills/ai.png" alt="Deep Learning" />
+              </div>
+              <h3>Deep Learning</h3>
+              <p>
+                Building and fine-tuning neural networks, with a focus on practical deployment
+                rather than benchmarks alone.
+              </p>
+              <div class="skills-reference-tags">
+                <span>PyTorch</span><span>TensorFlow</span><span>CNN / RNN</span>
+                <span>Computer Vision</span>
+              </div>
+            </article>
+            <article class="skills-reference-card">
+              <div class="skills-reference-icon">
+                <img src="assets/images/skills/git.png" alt="DevOps and Cloud" />
+              </div>
+              <h3>DevOps &amp; Cloud</h3>
+              <p>
+                Automating builds, deployments, and monitoring systems so software stays healthy in
+                production.
+              </p>
+              <div class="skills-reference-tags">
+                <span>Docker</span><span>GitHub Actions</span><span>Linux</span><span>AWS</span>
+                <span>Git</span>
+              </div>
+            </article>
+            <article class="skills-reference-card">
+              <div class="skills-reference-icon">
+                <img src="assets/images/skills/javascript.png" alt="Frontend and UX" />
+              </div>
+              <h3>Frontend &amp; UX</h3>
+              <p>
+                Creating responsive interfaces with accessible structure, clear visual hierarchy,
+                and usable interactions.
+              </p>
+              <div class="skills-reference-tags">
+                <span>HTML5</span><span>CSS3</span><span>JavaScript</span><span>React</span>
+                <span>Flutter</span><span>UI/UX Design</span>
+              </div>
+            </article>
+            <article class="skills-reference-card">
+              <div class="skills-reference-icon">
+                <img src="assets/images/skills/django.png" alt="Backend and APIs" />
+              </div>
+              <h3>Backend &amp; APIs</h3>
+              <p>
+                Building application backends, connecting services through APIs, and working with
+                structured relational data.
+              </p>
+              <div class="skills-reference-tags">
+                <span>Django</span><span>REST APIs</span><span>MySQL</span>
+                <span>SQL Fundamentals</span>
+              </div>
+            </article>
+            <article class="skills-reference-card">
+              <div class="skills-reference-icon">
+                <img src="assets/images/skills/python.png" alt="Python and programming" />
+              </div>
+              <h3>Python &amp; Programming</h3>
+              <p>
+                Applying programming fundamentals to build applications, diagnose issues, and verify
+                behavior through testing.
+              </p>
+              <div class="skills-reference-tags">
+                <span>Python</span><span>C Programming</span><span>Debugging</span>
+                <span>Testing Fundamentals</span>
+              </div>
+            </article>
+            <article class="skills-reference-card">
+              <div class="skills-reference-icon">
+                <img src="assets/images/skills/github.png" alt="Developer tools" />
+              </div>
+              <h3>Developer Tools</h3>
+              <p>
+                Organizing code, collaborating on shared projects, and documenting technical work
+                with common development tools.
+              </p>
+              <div class="skills-reference-tags">
+                <span>Git</span><span>GitHub</span><span>VS Code</span>
+                <span>IT Documentation</span>
+              </div>
+            </article>
+            <article class="skills-reference-card">
+              <div class="skills-reference-icon">
+                <img src="assets/images/skills/ai.png" alt="Robotics and intelligent systems" />
+              </div>
+              <h3>Robotics &amp; Intelligent Systems</h3>
+              <p>
+                Exploring how software, sensing, and decision-making can work together in
+                intelligent systems.
+              </p>
+              <div class="skills-reference-tags">
+                <span>Robotics</span><span>Intelligent Systems</span>
+                <span>Real-world Decision Making</span>
+              </div>
+            </article>
           </div>
         </div>
-      </section>
-      <section class="content-section section-wrap" id="skills" aria-labelledby="skills-title">
         <div class="section-heading">
           <div>
             <h2 id="skills-title">Technical <span>Skills</span></h2>

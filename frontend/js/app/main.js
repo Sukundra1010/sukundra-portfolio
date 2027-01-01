@@ -1,4 +1,119 @@
 // Portfolio defaults for unconfigured/offline visits and small navigation helpers.
+window.siteSound = (() => {
+  const noop = () => {};
+  if (!window.AudioContext && !window.webkitAudioContext) {
+    return { enter: noop, tick: noop, door: noop };
+  }
+
+  const AudioContext = window.AudioContext || window.webkitAudioContext;
+  const context = new AudioContext();
+  context.suspend();
+  const master = context.createGain();
+  master.gain.value = 0.8;
+  master.connect(context.createDynamicsCompressor()).connect(context.destination);
+
+  const gainTo = (destination, value = 0) => {
+    const gain = context.createGain();
+    gain.gain.value = value;
+    gain.connect(destination);
+    return gain;
+  };
+
+  const pad = gainTo(master, 0);
+  const soft = context.createBiquadFilter();
+  soft.type = "lowpass";
+  soft.frequency.value = 420;
+  soft.connect(pad);
+  [73.4, 110, 146.8, 220, 246.9, 329.6].forEach((frequency, index) => {
+    const pan = context.createStereoPanner();
+    pan.pan.value = index % 2 ? 0.4 : -0.4;
+    pan.connect(soft);
+    const voice = gainTo(pan, 0.35);
+    const oscillator = context.createOscillator();
+    oscillator.type = "triangle";
+    oscillator.frequency.value = frequency;
+    oscillator.connect(voice);
+    oscillator.start();
+  });
+
+  const noiseBuffer = context.createBuffer(1, context.sampleRate * 3, context.sampleRate);
+  const noiseData = noiseBuffer.getChannelData(0);
+  for (let i = 0; i < noiseData.length; i += 1) noiseData[i] = Math.random() * 2 - 1;
+
+  const noiseSource = (frequency, destination) => {
+    const source = context.createBufferSource();
+    const filter = context.createBiquadFilter();
+    source.buffer = noiseBuffer;
+    source.loop = true;
+    filter.type = "bandpass";
+    filter.frequency.value = frequency;
+    filter.Q.value = 0.9;
+    source.connect(filter).connect(destination);
+    return { source, filter };
+  };
+
+  const running = () => context.state === "running";
+  let started = false;
+
+  return {
+    enter() {
+      started = true;
+      context.resume();
+      const time = context.currentTime + 0.01;
+      pad.gain.setTargetAtTime(0.05, time, 1.5);
+      [
+        [time, 2600, 1.6, 0.007],
+        [time + 0.012, 1100, 1.4, 0.014],
+        [time + 0.13, 3200, 0.7, 0.006],
+      ].forEach(([at, frequency, level, decay]) => {
+        const gain = gainTo(master, 0);
+        gain.gain.setValueAtTime(level, at);
+        gain.gain.setTargetAtTime(0, at, decay);
+        const noise = noiseSource(frequency, gain);
+        noise.source.start(at);
+        noise.source.stop(at + decay * 9);
+      });
+      const thock = gainTo(master, 0);
+      thock.gain.setValueAtTime(0, time);
+      thock.gain.linearRampToValueAtTime(0.7, time + 0.004);
+      thock.gain.setTargetAtTime(0, time + 0.004, 0.022);
+      const oscillator = context.createOscillator();
+      oscillator.frequency.setValueAtTime(190, time);
+      oscillator.frequency.exponentialRampToValueAtTime(85, time + 0.08);
+      oscillator.connect(thock);
+      oscillator.start(time);
+      oscillator.stop(time + 0.25);
+    },
+    tick() {
+      if (!running()) return;
+      const time = context.currentTime;
+      const gain = gainTo(master, 1.1);
+      gain.gain.setTargetAtTime(0, time, 0.004);
+      const noise = noiseSource(1500 + Math.random() * 900, gain);
+      noise.source.start(time);
+      noise.source.stop(time + 0.04);
+    },
+    door() {
+      if (!running()) return;
+      const time = context.currentTime;
+      const gain = gainTo(master, 0);
+      gain.gain.setValueAtTime(0, time);
+      gain.gain.linearRampToValueAtTime(0.4, time + 0.7);
+      gain.gain.setTargetAtTime(0, time + 0.7, 0.35);
+      const noise = noiseSource(200, gain);
+      noise.filter.frequency.setValueAtTime(200, time);
+      noise.filter.frequency.exponentialRampToValueAtTime(2200, time + 1);
+      noise.source.start(time);
+      noise.source.stop(time + 2.6);
+    },
+  };
+})();
+
+document.querySelectorAll("a, button").forEach((control) => {
+  control.addEventListener("mouseenter", () => window.siteSound?.tick());
+  control.addEventListener("click", () => window.siteSound?.tick());
+});
+
 const retryFailedImages = () => {
   document.querySelectorAll("img").forEach((image) => {
     if (image.dataset.loadRetryBound === "true") return;
@@ -25,6 +140,38 @@ new MutationObserver(retryFailedImages).observe(document.documentElement, {
   childList: true,
   subtree: true,
 });
+
+if (window.matchMedia("(pointer: fine)").matches) {
+  const cursor = document.createElement("div");
+  const cursorDot = document.createElement("div");
+  cursor.className = "portfolio-cursor";
+  cursorDot.className = "portfolio-cursor-dot";
+  document.body.append(cursor, cursorDot);
+
+  let cursorX = window.innerWidth / 2;
+  let cursorY = window.innerHeight / 2;
+  let ringX = cursorX;
+  let ringY = cursorY;
+
+  document.addEventListener("mousemove", (event) => {
+    cursorX = event.clientX;
+    cursorY = event.clientY;
+    cursorDot.style.transform = `translate(${cursorX}px, ${cursorY}px)`;
+  });
+
+  const animateCursor = () => {
+    ringX += (cursorX - ringX) * 0.16;
+    ringY += (cursorY - ringY) * 0.16;
+    cursor.style.transform = `translate(${ringX}px, ${ringY}px)`;
+    requestAnimationFrame(animateCursor);
+  };
+  animateCursor();
+
+  document.querySelectorAll("a, button, input, textarea, [role='button']").forEach((element) => {
+    element.addEventListener("mouseenter", () => document.body.classList.add("cursor-active"));
+    element.addEventListener("mouseleave", () => document.body.classList.remove("cursor-active"));
+  });
+}
 
 const taleTraderProposalUrl =
   "https://softwaricacollege-my.sharepoint.com/:w:/g/personal/260093_softwarica_edu_np/IQDH5uRLGPQfS62RkKa4MgSwAS6OWyioGbARSXl02Gxk3dQ?e=NBzToN";

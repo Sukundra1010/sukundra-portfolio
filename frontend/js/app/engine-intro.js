@@ -241,7 +241,8 @@ if (
       engineStartButton.disabled = true;
       engineStatus.textContent = "Main rotor spooling up";
       sceneController?.startExperience(startedAt);
-      playAudio();
+      window.siteSound?.enter();
+      window.siteSound?.door();
 
       flightTimeout = window.setTimeout(() => {
         engineStatus.textContent = "Lifting off. Enjoy the flight.";
